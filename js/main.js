@@ -71,18 +71,47 @@ function initCanvasAndRipples() {
   const canvas = document.getElementById("bg-canvas");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
-  let w = 0, h = 0, nodes = [], scrollY = 0;
+  let w = 0, h = 0, nodes = [], traces = [], packets = [], ripples = [], scrollY = 0;
   const ptr = { x: -999, y: -999, on: false };
+
+  function buildCircuitTraces() {
+    traces = [];
+    const cols = Math.max(6, Math.floor(w / 220));
+    for (let i = 0; i < cols; i++) {
+      const startX = (i + 0.5) * (w / cols) + (Math.random() - 0.5) * 60;
+      const startY = Math.random() * h;
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      const seg1 = 60 + Math.random() * 90;
+      const seg2 = 45 + Math.random() * 75;
+      const seg3 = 70 + Math.random() * 110;
+      traces.push([
+        { x: startX, y: startY },
+        { x: startX + dir * seg1, y: startY },
+        { x: startX + dir * seg1, y: startY + (Math.random() > 0.5 ? 1 : -1) * seg2 },
+        { x: startX + dir * (seg1 + seg3), y: startY + (Math.random() > 0.5 ? 1 : -1) * seg2 }
+      ]);
+    }
+    packets = traces.map((_, ti) => ({ ti, t: Math.random(), speed: 0.0028 + Math.random() * 0.0024 }));
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth; h = window.innerHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(44, Math.max(20, Math.floor((w * h) / 29000)));
-    nodes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22, r: Math.random() * 1.6 + 1 }));
+    const n = Math.min(54, Math.max(24, Math.floor((w * h) / 23000)));
+    nodes = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24,
+      r: Math.random() * 1.8 + 1.1,
+      accent: Math.random() > 0.62
+    }));
+    buildCircuitTraces();
   }
 
+  document.addEventListener("pointerdown", (e) => {
+    ripples.push({ x: e.clientX, y: e.clientY, r: 10, maxR: 150, alpha: 0.34 });
+  });
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
   window.addEventListener("pointermove", (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; }, { passive: true });
@@ -90,7 +119,60 @@ function initCanvasAndRipples() {
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    const s = scrollY * 0.04;
+    const s = scrollY * 0.05;
+
+    // 1. Subtle AI circuit board traces + moving signal packets
+    traces.forEach((pts, ti) => {
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const py = ((p.y - s * 0.7) % h + h) % h;
+        if (idx === 0) ctx.moveTo(p.x, py);
+        else {
+          const prevY = ((pts[idx - 1].y - s * 0.7) % h + h) % h;
+          if (Math.abs(py - prevY) < h * 0.5) ctx.lineTo(p.x, py);
+          else ctx.moveTo(p.x, py);
+        }
+      });
+      ctx.strokeStyle = "rgba(29, 78, 216, 0.11)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Pin nodes at trace endpoints
+      [pts[0], pts[pts.length - 1]].forEach((ep) => {
+        const ey = ((ep.y - s * 0.7) % h + h) % h;
+        ctx.beginPath(); ctx.arc(ep.x, ey, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(29, 78, 216, 0.24)"; ctx.fill();
+      });
+
+      // Moving data packet dot
+      const pk = packets[ti];
+      pk.t = (pk.t + pk.speed) % 1;
+      const segCount = pts.length - 1;
+      const scaled = pk.t * segCount;
+      const si = Math.min(segCount - 1, Math.floor(scaled));
+      const frac = scaled - si;
+      const a = pts[si], b = pts[si + 1];
+      const ay = ((a.y - s * 0.7) % h + h) % h;
+      const by = ((b.y - s * 0.7) % h + h) % h;
+      if (Math.abs(by - ay) < h * 0.5) {
+        const px = a.x + (b.x - a.x) * frac;
+        const py = ay + (by - ay) * frac;
+        ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fillStyle = ti % 2 === 0 ? "rgba(29, 78, 216, 0.58)" : "rgba(217, 74, 43, 0.48)";
+        ctx.fill();
+      }
+    });
+
+    // 2. Click radar ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 3.2; rp.alpha -= 0.008;
+      if (rp.alpha <= 0 || rp.r >= rp.maxR) { ripples.splice(i, 1); continue; }
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(29, 78, 216, ${rp.alpha})`; ctx.lineWidth = 1.25; ctx.stroke();
+    }
+
+    // 3. Drifting neural nodes + cursor web connections
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       a.x += a.vx; a.y += a.vy;
@@ -99,20 +181,20 @@ function initCanvasAndRipples() {
       const ay = ((a.y - s) % h + h) % h;
       if (ptr.on) {
         const pd = Math.hypot(ptr.x - a.x, ptr.y - ay);
-        if (pd < 140) {
+        if (pd < 155) {
           ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.lineTo(ptr.x, ptr.y);
-          ctx.strokeStyle = `rgba(29,78,216,${(1 - pd / 140) * 0.2})`; ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = `rgba(29, 78, 216, ${(1 - pd / 155) * 0.28})`; ctx.lineWidth = 1; ctx.stroke();
         }
       }
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j], by = ((b.y - s) % h + h) % h, d = Math.hypot(a.x - b.x, ay - by);
-        if (d < 120) {
+        if (d < 130) {
           ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.lineTo(b.x, by);
-          ctx.strokeStyle = `rgba(18,22,29,${(1 - d / 120) * 0.06})`; ctx.lineWidth = 0.8; ctx.stroke();
+          ctx.strokeStyle = `rgba(18, 22, 29, ${(1 - d / 130) * 0.085})`; ctx.lineWidth = 0.85; ctx.stroke();
         }
       }
       ctx.beginPath(); ctx.arc(a.x, ay, a.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(18,22,29,0.2)"; ctx.fill();
+      ctx.fillStyle = a.accent ? "rgba(29, 78, 216, 0.32)" : "rgba(18, 22, 29, 0.22)"; ctx.fill();
     }
     requestAnimationFrame(draw);
   }

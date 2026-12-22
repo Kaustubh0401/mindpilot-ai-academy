@@ -74,70 +74,148 @@
   <main id="top">
 
     <!-- =================================================================
-         1. CRYSTAL-CLEAR FIRST SCREEN
+         1. FLAGSHIP AI HERO BANNER
             Answers in 2 seconds: What is it? Who can join? What do I learn? How do I join?
     ================================================================== -->
     <section class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div class="reveal" data-anim="left">
-            <div class="hero-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              AI Classes · Kalyan (In-Person) &amp; Live Online
+        <div class="hero-banner reveal" data-anim="up">
+          <!-- Subtle internal animated circuit lines behind the hero -->
+          <svg class="hero-banner-grid" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <path d="M0 90 H240 L290 140 H520" stroke="rgba(56,189,248,0.16)" stroke-width="1.4" />
+            <path d="M1200 110 H960 L900 170 H720" stroke="rgba(198,241,53,0.16)" stroke-width="1.4" />
+            <path d="M0 320 H180 L230 270 H440" stroke="rgba(251,191,36,0.14)" stroke-width="1.4" />
+            <path d="M1200 330 H1020 L970 280 H760" stroke="rgba(56,189,248,0.14)" stroke-width="1.4" />
+            <circle cx="290" cy="140" r="3.5" fill="#38bdf8" opacity="0.55" />
+            <circle cx="900" cy="170" r="3.5" fill="#c6f135" opacity="0.6" />
+            <circle cx="230" cy="270" r="3.5" fill="#fbbf24" opacity="0.5" />
+            <circle cx="970" cy="280" r="3.5" fill="#38bdf8" opacity="0.5" />
+          </svg>
+
+          <div class="hero-grid">
+            <div class="hero-copy-col">
+              <div class="hero-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                AI Classes · Kalyan (In-Person) &amp; Live Online
+              </div>
+
+              <h1 class="hero-title">
+                We teach AI<br />
+                <span class="rotating-wrap"><span id="rotating-word" class="rotating-word">for Kids, Teens &amp; Adults.</span></span>
+              </h1>
+
+              <p class="hero-copy">
+                Small live weekend classes where learners understand AI, build responsible habits, and finish real projects — no coding needed. Clear English, with Hinglish or Marathi help when useful.
+              </p>
+
+              <div class="hero-ctas">
+                <a href="#enquire" class="btn btn-lime btn-lg">
+                  Get Batch Dates &amp; Fees
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+                <a href="./assets/MindPilot-AI-Academy-Prospectus.pdf" download="MindPilot AI Academy — Comprehensive Course Brochure & Prospectus.pdf" class="btn btn-dark-ghost btn-lg">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                  Download Prospectus (PDF)
+                </a>
+              </div>
             </div>
 
-            <h1 class="hero-title">
-              We teach AI<br />
-              <span class="rotating-wrap"><span id="rotating-word" class="rotating-word">for Kids, Teens &amp; Adults.</span></span>
-            </h1>
+            <!-- Upgraded Animated AI Teaching Core Visual -->
+            <div class="hero-visual">
+              <div class="hero-orb-card">
+                <div class="orb-label">
+                  <span>MindPilot AI Core</span>
+                  <span class="orb-live"><i></i>LIVE WEEKEND</span>
+                </div>
 
-            <p class="hero-copy">
-              Small live weekend classes where learners understand AI, build responsible habits, and finish real projects — no coding needed. Clear English, with Hinglish or Marathi help when useful.
-            </p>
+                <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated AI chip core connected to Kids, Teens, and Adults learning tracks">
+                  <defs>
+                    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                      <stop offset="60%" stop-color="#c6f135" stop-opacity="0.1" />
+                      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="chipStroke" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#c6f135" />
+                    </linearGradient>
+                  </defs>
 
-            <div class="hero-ctas">
-              <a href="#enquire" class="btn btn-ink btn-lg">
-                Get Batch Dates &amp; Fees
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-              </a>
-              <a href="./assets/MindPilot-AI-Academy-Prospectus.pdf" download="MindPilot AI Academy — Comprehensive Course Brochure & Prospectus.pdf" class="btn btn-outline btn-lg">
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                Download Prospectus (PDF)
-              </a>
-            </div>
-          </div>
+                  <!-- Soft Glowing Core Halo -->
+                  <circle cx="210" cy="130" r="108" fill="url(#coreHalo)" class="anim-pulse-soft" />
 
-          <!-- Clean Scroll-Linked Visual: Unmistakable AI Learning Flow -->
-          <div class="hero-visual reveal d1" data-anim="right">
-            <div class="hero-orb-card">
-              <div class="orb-label"><span>MindPilot Classroom</span><span>Live Weekend</span></div>
-              <svg viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated AI learning flow from Learn to Practice to Build">
-                <path d="M54 100 H286" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="5 5" />
-                <g id="hero-gear" style="transform-origin:170px 100px;">
-                  <circle cx="170" cy="100" r="64" stroke="rgba(198,241,53,0.45)" stroke-width="1.5" stroke-dasharray="8 6" />
-                  <circle cx="170" cy="100" r="46" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" />
-                </g>
+                  <!-- Orthogonal Circuit Pathways to 3 Tracks + 2 Core Inputs -->
+                  <path d="M72 56 H142 L166 102" stroke="rgba(56,189,248,0.45)" stroke-width="1.6" />
+                  <path d="M72 130 H148" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-dasharray="4 4" />
+                  <path d="M72 204 H142 L166 158" stroke="rgba(251,191,36,0.42)" stroke-width="1.6" />
 
-                <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
-                  <circle cx="54" cy="100" r="24" fill="#1b2029" stroke="#38bdf8" stroke-width="2" />
-                  <text x="54" y="104" fill="#bae6fd" font-weight="600">01</text>
-                  <text x="54" y="144" fill="#cbd5e1">LEARN</text>
+                  <path d="M254 102 L278 56 H344" stroke="rgba(251,191,36,0.58)" stroke-width="1.8" />
+                  <path d="M272 130 H344" stroke="rgba(198,241,53,0.62)" stroke-width="1.8" />
+                  <path d="M254 158 L278 204 H344" stroke="rgba(56,189,248,0.58)" stroke-width="1.8" />
 
-                  <circle cx="170" cy="100" r="28" fill="#c6f135" />
-                  <text x="170" y="105" fill="#12161d" font-weight="700" font-size="12">AI</text>
-                  <text x="170" y="148" fill="#c6f135">PRACTICE</text>
+                  <!-- Animated Data Signal Pulses Traveling Along Paths -->
+                  <circle r="3.5" fill="#38bdf8"><animateMotion dur="2.6s" repeatCount="indefinite" path="M72 56 H142 L166 102" /></circle>
+                  <circle r="3.5" fill="#c6f135"><animateMotion dur="2.2s" repeatCount="indefinite" path="M72 130 H148" /></circle>
+                  <circle r="3.5" fill="#fbbf24"><animateMotion dur="2.9s" repeatCount="indefinite" path="M72 204 H142 L166 158" /></circle>
+                  <circle r="3.5" fill="#fbbf24"><animateMotion dur="2.4s" begin="0.3s" repeatCount="indefinite" path="M254 102 L278 56 H344" /></circle>
+                  <circle r="3.5" fill="#c6f135"><animateMotion dur="2.1s" begin="0.6s" repeatCount="indefinite" path="M272 130 H344" /></circle>
+                  <circle r="3.5" fill="#38bdf8"><animateMotion dur="2.7s" begin="0.9s" repeatCount="indefinite" path="M254 158 L278 204 H344" /></circle>
 
-                  <circle cx="286" cy="100" r="24" fill="#1b2029" stroke="#d99b38" stroke-width="2" />
-                  <text x="286" y="104" fill="#fde68a" font-weight="600">03</text>
-                  <text x="286" y="144" fill="#cbd5e1">BUILD</text>
-                </g>
-              </svg>
-              <div class="orb-label"><span>Zero Coding Required</span><span>Kalyan &amp; Online</span></div>
+                  <!-- Scroll-Linked Rotating Outer Precision Rings -->
+                  <g id="hero-gear" style="transform-origin:210px 130px;">
+                    <circle cx="210" cy="130" r="64" stroke="rgba(198,241,53,0.38)" stroke-width="1.4" stroke-dasharray="7 6" />
+                    <circle cx="210" cy="130" r="52" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                    <circle cx="210" cy="66" r="4" fill="#c6f135" />
+                    <circle cx="210" cy="194" r="4" fill="#38bdf8" />
+                  </g>
+
+                  <!-- Center AI Processor Chip -->
+                  <g class="anim-float">
+                    <rect x="172" y="92" width="76" height="76" rx="16" fill="#0d1526" stroke="url(#chipStroke)" stroke-width="2.4" />
+                    <rect x="184" y="104" width="52" height="52" rx="10" fill="#17243d" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                    <!-- Chip Pins -->
+                    <line x1="194" y1="84" x2="194" y2="92" stroke="#38bdf8" stroke-width="2" />
+                    <line x1="210" y1="84" x2="210" y2="92" stroke="#c6f135" stroke-width="2" />
+                    <line x1="226" y1="84" x2="226" y2="92" stroke="#38bdf8" stroke-width="2" />
+                    <line x1="194" y1="168" x2="194" y2="176" stroke="#38bdf8" stroke-width="2" />
+                    <line x1="210" y1="168" x2="210" y2="176" stroke="#c6f135" stroke-width="2" />
+                    <line x1="226" y1="168" x2="226" y2="176" stroke="#38bdf8" stroke-width="2" />
+                    <text x="210" y="137" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#c6f135">AI</text>
+                  </g>
+
+                  <!-- Left Input Pills (What we teach) -->
+                  <g font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">
+                    <rect x="16" y="42" width="62" height="28" rx="8" fill="#17243d" stroke="#38bdf8" stroke-width="1.4" />
+                    <text x="47" y="59" fill="#bae6fd">LEARN</text>
+
+                    <rect x="16" y="116" width="62" height="28" rx="8" fill="#17243d" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" />
+                    <text x="47" y="133" fill="#f1f5f9">CHECK</text>
+
+                    <rect x="16" y="190" width="62" height="28" rx="8" fill="#17243d" stroke="#fbbf24" stroke-width="1.4" />
+                    <text x="47" y="207" fill="#fde68a">BUILD</text>
+
+                    <!-- Right Output Pills (Who learns) -->
+                    <rect x="338" y="42" width="68" height="28" rx="8" fill="#1d2b45" stroke="#fbbf24" stroke-width="1.5" />
+                    <text x="372" y="59" fill="#fde047">KIDS</text>
+
+                    <rect x="338" y="116" width="68" height="28" rx="8" fill="#1d2b45" stroke="#c6f135" stroke-width="1.5" />
+                    <text x="372" y="133" fill="#c6f135">TEENS</text>
+
+                    <rect x="338" y="190" width="68" height="28" rx="8" fill="#1d2b45" stroke="#38bdf8" stroke-width="1.5" />
+                    <text x="372" y="207" fill="#7dd3fc">ADULTS</text>
+                  </g>
+                </svg>
+
+                <div class="orb-label">
+                  <span>Zero Coding Required</span>
+                  <span>English · Hinglish · Marathi</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 3 Simple Track Cards Right on the First Screen -->
+        <!-- 3 Simple Track Cards Overlapping Gently Beneath Banner -->
         <div class="hero-tracks reveal d2">
           <button type="button" class="hero-track-card ht-kids" data-jump-track="kids">
             <div>
@@ -432,7 +510,7 @@
             <form id="enquire-form" novalidate>
               <div class="form-group">
                 <label for="enq-name" class="form-label">Full Name</label>
-                <input id="enq-name" type="text" class="form-input" placeholder="e.g., Priya Sharma" autocomplete="name" required />
+                <input id="enq-name" type="text" class="form-input" placeholder="e.g., Kaustubh K" autocomplete="name" required />
                 <p id="enq-error" class="form-error" role="alert">Please enter your name.</p>
               </div>
               <div class="form-group">
