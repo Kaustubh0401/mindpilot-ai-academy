@@ -1,0 +1,11 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Keep only the URL-safe copy in assets/MindPilot-AI-Academy-Prospectus.pdf
+/MindPilot AI Academy — Comprehensive Course Brochure & Prospectus.pdf
+
