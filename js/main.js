@@ -5,6 +5,15 @@
 
 const WHATSAPP_NUMBER = "919076417359";
 
+// Safe analytics helper (tracks in Vercel Web Analytics when enabled; zero errors locally)
+function trackEvent(name, props = {}) {
+  try {
+    if (typeof window.va === "function") {
+      window.va("event", { name, ...props });
+    }
+  } catch { /* ignore */ }
+}
+
 const PROMPT_DEMOS = {
   study: {
     vague: '"Explain optics for my exam."',
@@ -318,10 +327,11 @@ function initTrackTabs() {
     }
   }
 
-  tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.track)));
+  tabs.forEach((t) => t.addEventListener("click", () => { activate(t.dataset.track); trackEvent("track_select", { track: t.dataset.track }); }));
   document.querySelectorAll("[data-jump-track]").forEach((pill) => {
     pill.addEventListener("click", () => {
       activate(pill.dataset.jumpTrack);
+      trackEvent("track_select", { track: pill.dataset.jumpTrack, source: "hero" });
       document.getElementById("programs").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
@@ -488,6 +498,7 @@ function initQuizGame() {
       document.getElementById("result-score-pts").textContent = `${scorePts} PTS`;
       document.getElementById("result-title").textContent = rightCount === 5 ? "Sharp Eye — 5/5" : rightCount >= 3 ? "Solid Instincts" : "Good Warm-Up";
       document.getElementById("result-desc").textContent = rightCount >= 3 ? "Nice radar. Try another fresh set or explore your track above." : "Those real-life traps fool almost everyone at first. Play 5 new questions!";
+      trackEvent("quiz_complete", { group: selectedGroup, score: rightCount, points: scorePts });
       if (rightCount >= 3) launchConfetti();
       showView(resultView);
     }
@@ -555,6 +566,7 @@ function initMethodFaqEnquiry() {
     const name = nameIn.value.trim();
     if (!name) { errEl.classList.add("visible"); nameIn.focus(); return; }
     const url = buildWaUrl(`Hi MindPilot AI Academy! My name is ${name}. Please share upcoming batch dates, timings, Kalyan venue details (if offline), and fees for the ${trackSel.value} batch (${modeSel.value}).`);
+    trackEvent("enquiry_submit", { track: trackSel.value, mode: modeSel.value });
     window.open(url, "_blank", "noopener,noreferrer");
     document.getElementById("wa-fallback-link").href = url;
     document.getElementById("enq-success-text").textContent = `Thanks, ${name}. Your WhatsApp enquiry for ${trackSel.value} (${modeSel.value}) is ready.`;
@@ -562,8 +574,18 @@ function initMethodFaqEnquiry() {
   });
   document.getElementById("enq-reset-btn").addEventListener("click", () => { nameIn.value = ""; okBox.classList.remove("visible"); form.style.display = "block"; nameIn.focus(); });
   document.getElementById("share-page-btn").addEventListener("click", () => {
+    trackEvent("whatsapp_share");
     window.open(buildWaUrl(`MindPilot AI Academy — practical weekend AI classes for Kids (8–12), Teens (13–17), and Adults (18+) in Kalyan & Online: ${window.location.href}`, false), "_blank", "noopener,noreferrer");
   });
+
+  // Track Prospectus PDF downloads & direct WhatsApp button clicks
+  document.querySelectorAll('a[href$=".pdf"]').forEach((link) => {
+    link.addEventListener("click", () => trackEvent("prospectus_download"));
+  });
+  const fab = document.getElementById("wa-fab");
+  if (fab) {
+    fab.addEventListener("click", () => trackEvent("whatsapp_click", { source: "fab" }));
+  }
 }
 
 function launchConfetti() {
