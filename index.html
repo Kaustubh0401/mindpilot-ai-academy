@@ -47,7 +47,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#programs">Programs</a>
-        <a href="#quiz">Quiz</a>
+        <a href="#quiz">Quiz<span class="nav-quiz-dot" aria-hidden="true"></span></a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -289,6 +289,14 @@
                 <path d="M108 186C84 192 74 212 82 230" stroke="#12161d" stroke-width="11" stroke-linecap="round" />
                 <circle cx="82" cy="230" r="10" fill="#fde047" stroke="#12161d" stroke-width="3.5" />
                 <g class="anim-wave"><path d="M212 186C236 174 248 154 244 134" stroke="#12161d" stroke-width="11" stroke-linecap="round" /><circle cx="244" cy="132" r="10.5" fill="#4ade80" stroke="#12161d" stroke-width="3.5" /></g>
+                <!-- Playful floating stars & orbiting spark dot -->
+                <g class="track-spark-float">
+                  <path d="M272 90 L276 100 L286 104 L276 108 L272 118 L268 108 L258 104 L268 100 Z" fill="#fde047" stroke="#12161d" stroke-width="2" />
+                  <circle cx="50" cy="160" r="8" fill="#4ade80" stroke="#12161d" stroke-width="2.5" />
+                </g>
+                <g class="track-spark-float" style="animation-delay:0.8s">
+                  <rect x="38" y="218" width="22" height="22" rx="6" transform="rotate(-12 38 218)" fill="#fb7185" stroke="#12161d" stroke-width="2.5" />
+                </g>
               </svg>
             </div>
             <div>
@@ -383,35 +391,44 @@
     </section>
 
     <!-- =================================================================
-         3. QUICK INTERACTIVE QUIZ + HOW IT WORKS & CERTIFICATION
+         3. COMPACT ARCADE AI QUIZ + HOW IT WORKS & CERTIFICATION
     ================================================================== -->
     <section id="quiz" class="section">
       <div class="container dual-grid">
-        <!-- Interactive AI Quiz -->
-        <div class="panel-card reveal" data-anim="left">
-          <div>
-            <div class="quiz-head">
-              <span id="quiz-bank-status">36 scenarios · Fresh set every play</span>
-              <span id="quiz-streak-top">STREAK: 0</span>
-            </div>
+        <!-- Upgraded Compact Interactive AI Quiz -->
+        <div class="panel-card quiz-shell reveal" data-anim="left">
+          <div class="quiz-ribbon">
+            <span id="quiz-bank-status">36 Scenarios · Fresh Set Every Play</span>
+            <span>Best: <strong id="quiz-best-score">—</strong> · <span id="quiz-streak-top">Streak 0</span></span>
+          </div>
 
+          <div class="quiz-inner-pad">
             <div id="quiz-start-view" class="quiz-view active">
-              <h2 class="section-title" style="font-size:1.75rem;margin-bottom:8px;">Test your AI instincts</h2>
-              <p style="font-size:0.94rem;color:var(--ink-soft);">A quick 5-question quiz. Every player gets a fresh shuffled round based on real everyday situations.</p>
+              <h2 class="section-title" style="font-size:1.65rem;margin-bottom:6px;">Think you can <em class="serif">spot the catch?</em></h2>
+              <p style="font-size:0.9rem;color:var(--ink-soft);">5 quick real-life questions. Your browser tracks past questions so every round serves a fresh set.</p>
+
+              <div class="quiz-tiers-mini" aria-label="Score tiers">
+                <div class="qt-badge"><b>0–1</b>Restart</div>
+                <div class="qt-badge"><b>2</b>Warm-Up</div>
+                <div class="qt-badge"><b>3–4</b>Spotter</div>
+                <div class="qt-badge qt-top"><b>5/5</b>Pilot</div>
+              </div>
+
               <div class="quiz-group-row" role="radiogroup" aria-label="Quiz age group">
                 <button type="button" class="quiz-filter-btn active" data-qgroup="mixed">All Ages</button>
-                <button type="button" class="quiz-filter-btn" data-qgroup="kids">Kids</button>
-                <button type="button" class="quiz-filter-btn" data-qgroup="teens">Teens</button>
-                <button type="button" class="quiz-filter-btn" data-qgroup="adults">Adults</button>
+                <button type="button" class="quiz-filter-btn" data-qgroup="kids">Kids (8–12)</button>
+                <button type="button" class="quiz-filter-btn" data-qgroup="teens">Teens (13–17)</button>
+                <button type="button" class="quiz-filter-btn" data-qgroup="adults">Adults (18+)</button>
               </div>
-              <button type="button" id="quiz-start-btn" class="btn btn-ink">Start 5-Question Quiz</button>
+              <button type="button" id="quiz-start-btn" class="btn btn-ink" style="width:100%;">Start 5-Question Challenge</button>
             </div>
 
             <div id="quiz-play-view" class="quiz-view">
-              <div class="quiz-head" style="margin-bottom:6px;">
+              <div class="quiz-head">
                 <div id="quiz-dots" class="quiz-dots"></div>
                 <span id="quiz-score-live">0 PTS</span>
               </div>
+              <div class="quiz-progress-bar"><div id="quiz-progress-fill" class="quiz-progress-fill"></div></div>
               <h3 id="quiz-question-text" class="quiz-prompt"></h3>
               <div id="quiz-options" class="quiz-options"></div>
               <div id="quiz-feedback" class="quiz-feedback" aria-live="polite">
@@ -421,11 +438,13 @@
             </div>
 
             <div id="quiz-result-view" class="quiz-view" style="text-align:center;">
-              <div class="result-stamp"><span id="result-score-big">5/5</span></div>
-              <h3 id="result-title" style="font-size:1.45rem;margin-bottom:6px;"></h3>
-              <p id="result-desc" style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:16px;"></p>
+              <div id="result-stamp" class="result-stamp"><span id="result-score-big">5/5</span></div>
+              <div><span id="result-tag" class="result-tag">AI Pilot Ready</span></div>
+              <h3 id="result-title" style="font-size:1.38rem;margin-bottom:6px;"></h3>
+              <p id="result-desc" style="font-size:0.89rem;color:var(--ink-soft);margin-bottom:16px;"></p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-                <button type="button" id="quiz-replay-btn" class="btn btn-ink btn-sm">Play 5 New Questions</button>
+                <a id="result-cta-btn" href="#enquire" class="btn btn-ink btn-sm">Join Next Batch</a>
+                <button type="button" id="quiz-replay-btn" class="btn btn-outline btn-sm">5 New Questions</button>
                 <button type="button" id="quiz-share-btn" class="btn btn-whatsapp btn-sm">Share Score</button>
               </div>
             </div>
@@ -548,13 +567,49 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-row">
-      <div><strong>MindPilot AI Academy</strong> — Practical AI Education for Every Generation · Kalyan &amp; Live Online</div>
-      <div class="footer-links">
-        <a href="#programs">Programs</a>
-        <a href="#quiz">Quiz</a>
-        <a href="./assets/MindPilot-AI-Academy-Prospectus.pdf" download="MindPilot AI Academy — Comprehensive Course Brochure & Prospectus.pdf">Prospectus (PDF)</a>
-        <a href="tel:+919076417359">+91 90764 17359</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="MindPilot AI Academy">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-name">MindPilot</span>
+              <span class="brand-sub">AI Academy</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Understand AI. Use It Wisely. Create What's Next.</p>
+          <p class="footer-note">Practical AI education for Kids (8–12), Teens (13–17) &amp; Adults (18+). Kalyan, Maharashtra &amp; Live Online.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#programs">Program Tracks</a></li>
+            <li><a href="#quiz">Quick AI Quiz</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#enquire">Batch Dates &amp; Fees</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="tel:+919076417359">+91 90764 17359</a></li>
+            <li><a href="mailto:kaduskarkaustubh68@gmail.com">kaduskarkaustubh68@gmail.com</a></li>
+            <li><a href="./assets/MindPilot-AI-Academy-Prospectus.pdf" download="MindPilot AI Academy — Comprehensive Course Brochure & Prospectus.pdf">Download Prospectus (PDF)</a></li>
+            <li style="margin-top:4px;"><a href="#enquire" class="btn btn-lime btn-sm" style="color:#0c1426;">Enquire Now</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MindPilot AI Academy. All rights reserved.</span>
+        <span>Individual batches · School workshops &amp; team training enquiries welcome</span>
       </div>
     </div>
   </footer>

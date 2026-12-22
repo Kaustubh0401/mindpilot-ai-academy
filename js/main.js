@@ -206,6 +206,7 @@ function initChromeAndScroll() {
   const nav = document.getElementById("navbar");
   const prog = document.getElementById("scroll-progress");
   const gear = document.getElementById("hero-gear");
+  const brandMark = document.querySelector(".brand-mark svg");
   const menuBtn = document.getElementById("mobile-menu-btn");
   const drawer = document.getElementById("mobile-drawer");
   const links = Array.from(document.querySelectorAll(".nav-links a"));
@@ -217,6 +218,7 @@ function initChromeAndScroll() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
     if (gear) gear.style.transform = `rotate(${(y * 0.16).toFixed(1)}deg)`;
+    if (brandMark) brandMark.style.transform = `rotate(${(y * 0.12).toFixed(1)}deg)`;
     let act = "";
     secs.forEach((s) => { if (y >= s.offsetTop - 160) act = `#${s.id}`; });
     links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === act));
@@ -280,18 +282,22 @@ function initTrackTabs() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(tabs.find((t) => t.classList.contains("active"))));
 }
 
-// 5. Compact 36-Scenario Unique Quiz
+// 5. Compact Arcade 36-Scenario Unique Quiz with Smart Tier Feedback
 function initQuiz() {
   const BANK = Array.isArray(window.MINDPILOT_QUIZ_BANK) ? window.MINDPILOT_QUIZ_BANK : [];
   if (!BANK.length) return;
-  const KEY = "mindpilot_seen_quiz_ids_v1", SIZE = 5;
+  const KEY = "mindpilot_seen_quiz_ids_v1";
+  const BEST_KEY = "mindpilot_best_quiz_score_v1";
+  const SIZE = 5;
   const startV = document.getElementById("quiz-start-view");
   const playV = document.getElementById("quiz-play-view");
   const resV = document.getElementById("quiz-result-view");
   const filterBtns = Array.from(document.querySelectorAll(".quiz-filter-btn"));
   const statusEl = document.getElementById("quiz-bank-status");
   const streakEl = document.getElementById("quiz-streak-top");
+  const bestEl = document.getElementById("quiz-best-score");
   const dotsEl = document.getElementById("quiz-dots");
+  const fillEl = document.getElementById("quiz-progress-fill");
   const scoreEl = document.getElementById("quiz-score-live");
   const qEl = document.getElementById("quiz-question-text");
   const optsEl = document.getElementById("quiz-options");
@@ -299,17 +305,28 @@ function initQuiz() {
   const fbH = document.getElementById("feedback-heading");
   const fbT = document.getElementById("feedback-text");
   const nextBtn = document.getElementById("quiz-next-btn");
+  const stampEl = document.getElementById("result-stamp");
+  const tagEl = document.getElementById("result-tag");
+  const ctaBtn = document.getElementById("result-cta-btn");
 
   let group = "mixed", round = [], idx = 0, pts = 0, right = 0, streak = 0, hist = [];
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
   const save = (ids) => { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch {} };
+  const loadBest = () => { try { return localStorage.getItem(BEST_KEY); } catch { return null; } };
+  const saveBest = (val) => { try { localStorage.setItem(BEST_KEY, String(val)); } catch {} };
   const show = (v) => [startV, playV, resV].forEach((x) => x.classList.toggle("active", x === v));
+
+  function updateBestDisplay() {
+    if (!bestEl) return;
+    const b = loadBest();
+    bestEl.textContent = b !== null ? `${b}/5` : "—";
+  }
 
   function updateStatus() {
     const pool = group === "mixed" ? BANK : BANK.filter((q) => q.group === group);
     const seen = new Set(load());
     const left = pool.filter((q) => !seen.has(q.id)).length;
-    statusEl.textContent = `${pool.length} scenarios · ${left === 0 ? "fresh reshuffle" : `${left} unseen`}`;
+    statusEl.textContent = `${pool.length} Scenarios · ${left === 0 ? "Fresh Reshuffle" : `${left} Unseen`}`;
   }
 
   function pickRound() {
@@ -332,6 +349,7 @@ function initQuiz() {
       d.className = "quiz-dot" + (hist[i] === true ? " right" : hist[i] === false ? " wrong" : i === idx ? " current" : "");
       dotsEl.appendChild(d);
     }
+    if (fillEl) fillEl.style.width = `${((idx + (hist[idx] !== undefined ? 1 : 0)) / SIZE) * 100}%`;
   }
 
   function renderQ() {
@@ -349,17 +367,69 @@ function initQuiz() {
         const ok = txt === q.answer;
         optsEl.querySelectorAll(".quiz-opt").forEach((x) => { x.disabled = true; if (x.dataset.value === q.answer) x.classList.add("is-correct"); });
         hist[idx] = ok;
-        if (ok) { right += 1; streak += 1; pts += 100; fbH.textContent = "Correct — +100 pts"; fbEl.className = "quiz-feedback visible good"; }
-        else { streak = 0; b.classList.add("is-wrong"); fbH.textContent = "Not quite — here's the catch:"; fbEl.className = "quiz-feedback visible bad"; }
+        if (ok) {
+          right += 1; streak += 1; pts += 100;
+          fbH.textContent = streak >= 2 ? `Correct (${streak} streak!) — +100 pts` : "Correct — +100 pts";
+          fbEl.className = "quiz-feedback visible good";
+        } else {
+          streak = 0; b.classList.add("is-wrong");
+          fbH.textContent = "Not quite — here is the catch:";
+          fbEl.className = "quiz-feedback visible bad";
+        }
         fbT.textContent = q.explain;
         scoreEl.textContent = `${pts} PTS`;
-        streakEl.textContent = `STREAK: ${streak}`;
-        nextBtn.textContent = idx === SIZE - 1 ? "See Result" : "Next";
+        streakEl.textContent = `Streak ${streak}`;
+        streakEl.classList.toggle("quiz-streak-hot", streak >= 2);
+        nextBtn.textContent = idx === SIZE - 1 ? "See My Result" : "Next Question";
         renderDots();
       });
       optsEl.appendChild(b);
     });
     renderDots();
+  }
+
+  function showResult() {
+    document.getElementById("result-score-big").textContent = `${right}/${SIZE}`;
+    const prevBest = loadBest();
+    if (prevBest === null || right > Number(prevBest)) saveBest(right);
+    updateBestDisplay();
+
+    // Smart personalized tier messaging
+    stampEl.className = "result-stamp";
+    if (right === 5) {
+      stampEl.classList.add("stamp-high");
+      tagEl.textContent = "AI Pilot Ready · 5/5";
+      document.getElementById("result-title").textContent = "You're already built for AI — come build with us.";
+      document.getElementById("result-desc").textContent = "Perfect score! You spotted every trap. Imagine turning those instincts into real apps, workflows, or storybooks in a live weekend batch.";
+      ctaBtn.textContent = "Build With Us";
+      ctaBtn.href = "#enquire";
+      launchConfetti();
+    } else if (right >= 3) {
+      stampEl.classList.add("stamp-high");
+      tagEl.textContent = "Sharp Spotter · Strong Score";
+      document.getElementById("result-title").textContent = "You're here for the AI — to get more, come to us.";
+      document.getElementById("result-desc").textContent = "Strong instincts on real-world AI! Join a small live weekend cohort to master structured prompts, verification, and hands-on projects.";
+      ctaBtn.textContent = "Get Batch Dates";
+      ctaBtn.href = "#enquire";
+      launchConfetti();
+    } else if (right >= 1) {
+      stampEl.classList.add("stamp-low");
+      tagEl.textContent = "Welcome Back Into the AI World";
+      document.getElementById("result-title").textContent = "You're back into the AI world — let's level up together.";
+      document.getElementById("result-desc").textContent = "These tricky real-life traps catch almost everyone at first. Good news: spotting them clearly is exactly what we practice live from Week 1.";
+      ctaBtn.textContent = "See Our Programs";
+      ctaBtn.href = "#programs";
+    } else {
+      stampEl.classList.add("stamp-low");
+      tagEl.textContent = "Fresh Start Into AI";
+      document.getElementById("result-title").textContent = "Fresh start into the AI world — zero stress.";
+      document.getElementById("result-desc").textContent = "Every confident learner starts right here. Play 5 brand-new scenarios below, or start calmly with our beginner-friendly weekend batch.";
+      ctaBtn.textContent = "Explore Tracks";
+      ctaBtn.href = "#programs";
+    }
+
+    trackEvent("quiz_complete", { group, score: right });
+    show(resV);
   }
 
   function start() {
@@ -375,19 +445,13 @@ function initQuiz() {
   document.getElementById("quiz-replay-btn").addEventListener("click", start);
   nextBtn.addEventListener("click", () => {
     if (idx < SIZE - 1) { idx += 1; renderQ(); }
-    else {
-      document.getElementById("result-score-big").textContent = `${right}/${SIZE}`;
-      document.getElementById("result-title").textContent = right === 5 ? "Sharp Eye — 5/5" : right >= 3 ? "Good Instincts" : "Great Warm-Up";
-      document.getElementById("result-desc").textContent = right >= 3 ? "Nice work! Try 5 new scenarios or explore a program track above." : "Those real-life traps catch almost everyone at first. Play a fresh set!";
-      trackEvent("quiz_complete", { group, score: right });
-      if (right >= 3) launchConfetti();
-      show(resV);
-    }
+    else showResult();
   });
   document.getElementById("quiz-share-btn").addEventListener("click", () => {
     trackEvent("whatsapp_share", { source: "quiz" });
     window.open(buildWaUrl(`I scored ${right}/5 on the MindPilot AI Academy quiz. Try your own fresh round: ${window.location.href}#quiz`, false), "_blank", "noopener,noreferrer");
   });
+  updateBestDisplay();
   updateStatus();
 }
 
