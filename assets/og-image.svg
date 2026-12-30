@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0c1426"/>
+  <circle cx="1020" cy="120" r="260" fill="#38bdf8" opacity="0.18"/>
+  <circle cx="120" cy="560" r="220" fill="#c6f135" opacity="0.14"/>
+  <rect x="72" y="72" width="72" height="72" rx="16" fill="#17243d" stroke="#38bdf8" stroke-width="3"/>
+  <text x="108" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#c6f135">AI</text>
+  <text x="72" y="250" font-family="Arial, sans-serif" font-size="76" font-weight="700" fill="#ffffff">MindPilot AI Academy</text>
+  <text x="72" y="340" font-family="Arial, sans-serif" font-size="42" fill="#7dd3fc">We teach practical AI</text>
+  <text x="72" y="420" font-family="Arial, sans-serif" font-size="34" fill="#e2e8f0">Kids (8–12) · Teens (13–17) · Adults (18+)</text>
+  <text x="72" y="490" font-family="Arial, sans-serif" font-size="30" fill="#cbd5e1">Kalyan (In-Person) &amp; Live Online · Weekend batches · No coding needed</text>
+</svg>
