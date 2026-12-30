@@ -489,7 +489,8 @@ function initFaqAndEnquiry() {
     e.preventDefault();
     const name = nameIn.value.trim();
     if (!name) { errEl.classList.add("visible"); nameIn.focus(); return; }
-    const url = buildWaUrl(`Hi MindPilot AI Academy! My name is ${name}. Please share upcoming batch dates, timings, Kalyan venue details (if offline), and fees for the ${tSel.value} batch (${mSel.value}).`);
+    const extra = document.getElementById("enq-message")?.value.trim();
+    const url = buildWaUrl(`Hi MindPilot AI Academy! My name is ${name}. Please share upcoming batch dates, timings, Kalyan venue details (if offline), and fees for the ${tSel.value} batch (${mSel.value}).${extra ? ` Note: ${extra}` : ""}`);
     trackEvent("enquiry_submit", { track: tSel.value, mode: mSel.value });
     window.open(url, "_blank", "noopener,noreferrer");
     document.getElementById("wa-fallback-link").href = url;
@@ -526,4 +527,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initTrackTabs();
   initQuiz();
   initFaqAndEnquiry();
+  const yearEl = document.getElementById("copyright-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 });
